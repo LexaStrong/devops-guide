@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps Mastery — Beginner's Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a26;
+  --border: #2a2a40;
+  --accent: #4f8ef7;
+  --accent2: #a855f7;
+  --accent3: #22d3a0;
+  --accent4: #f59e0b;
+  --accent5: #f43f5e;
+  --text: #e8e8f0;
+  --muted: #7070a0;
+  --mono: 'Space Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --display: 'Syne', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(79,142,247,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(168,85,247,.12) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 10% 70%, rgba(34,211,160,.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent3);
+  border: 1px solid rgba(34,211,160,.3);
+  padding: .35rem .9rem;
+  border-radius: 2rem;
+  margin-bottom: 2rem;
+  animation: fadeUp .6s ease both;
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  animation: fadeUp .7s .1s ease both;
+}
+
+.hero h1 span { color: var(--accent); }
+
+.hero p {
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin-bottom: 2.5rem;
+  animation: fadeUp .7s .2s ease both;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+  animation: fadeUp .7s .3s ease both;
+}
+
+.stat { text-align: center; }
+.stat-num {
+  font-family: var(--mono);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+}
+.stat-label { font-size: .8rem; color: var(--muted); letter-spacing: .05em; }
+
+.scroll-hint {
+  font-family: var(--mono);
+  font-size: .7rem;
+  color: var(--muted);
+  letter-spacing: .15em;
+  animation: fadeUp .7s .4s ease both, bounce 2s 1s infinite;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10,10,15,.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  white-space: nowrap;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.nav-logo {
+  font-family: var(--mono);
+  font-size: .8rem;
+  color: var(--accent);
+  padding: 1rem 1.5rem 1rem 0;
+  border-right: 1px solid var(--border);
+  margin-right: .5rem;
+  flex-shrink: 0;
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: 1.1rem .75rem;
+  font-family: var(--mono);
+  font-size: .68rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: .04em;
+  transition: color .2s;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+nav a:hover { color: var(--text); }
+nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.nav-num {
+  background: var(--surface2);
+  color: var(--accent);
+  font-size: .6rem;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── MAIN LAYOUT ── */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem 6rem;
+}
+
+/* ── SECTION ── */
+.section {
+  padding: 5rem 0 2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-num {
+  font-family: var(--mono);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: .25;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.section-title-block h2 {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: .5rem;
+}
+
+.section-title-block p {
+  color: var(--muted);
+  font-size: .95rem;
+  max-width: 60ch;
+}
+
+/* ── TOPIC CARD ── */
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.25rem;
+}
+
+.topic-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.topic-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 32px rgba(79,142,247,.12);
+}
+
+.card-header {
+  padding: 1.25rem 1.25rem 0;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.topic-num {
+  font-family: var(--mono);
+  font-size: .65rem;
+  color: var(--accent);
+  background: rgba(79,142,247,.1);
+  border: 1px solid rgba(79,142,247,.2);
+  padding: .2rem .5rem;
+  border-radius: 4px;
+}
+
+.card-title {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.card-body { padding: 1rem 1.25rem; }
+
+.card-body p {
+  font-size: .88rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  line-height: 1.65;
+}
+
+/* ── ANALOGY BOX ── */
+.analogy {
+  background: rgba(34,211,160,.06);
+  border-left: 3px solid var(--accent3);
+  border-radius: 0 8px 8px 0;
+  padding: .75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: .83rem;
+}
+.analogy-label {
+  font-family: var(--mono);
+  font-size: .6rem;
+  color: var(--accent3);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: .25rem;
+}
+
+/* ── CODE BLOCK ── */
+.code-block {
+  background: #0d0d16;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .9rem 1rem;
+  margin-bottom: .75rem;
+  overflow-x: auto;
+}
+.code-block pre {
+  font-family: var(--mono);
+  font-size: .75rem;
+  color: #a8c8ff;
+  white-space: pre;
+  line-height: 1.6;
+}
+.code-label {
+  font-family: var(--mono);
+  font-size: .6rem;
+  color: var(--muted);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: .4rem;
+  display: block;
+}
+
+/* ── SCENARIO ── */
+.scenario {
+  background: rgba(168,85,247,.06);
+  border: 1px solid rgba(168,85,247,.15);
+  border-radius: 8px;
+  padding: .9rem 1rem;
+  margin-bottom: .75rem;
+  font-size: .83rem;
+}
+.scenario-label {
+  font-family: var(--mono);
+  font-size: .6rem;
+  color: var(--accent2);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: .3rem;
+}
+
+/* ── KEY POINTS ── */
+.key-points {
+  list-style: none;
+  font-size: .83rem;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+.key-points li::before {
+  content: '→';
+  color: var(--accent);
+  margin-right: .5rem;
+  font-family: var(--mono);
+}
+
+/* ── DIAGRAM ── */
+.diagram {
+  background: #0d0d16;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: .75rem;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: #8080c0;
+  line-height: 1.9;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* ── TAGS ── */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  padding: 0 1.25rem 1.25rem;
+}
+.tag {
+  font-family: var(--mono);
+  font-size: .62rem;
+  padding: .2rem .55rem;
+  border-radius: 4px;
+  border: 1px solid;
+}
+.tag-blue  { color: var(--accent);  border-color: rgba(79,142,247,.3);  background: rgba(79,142,247,.07); }
+.tag-green { color: var(--accent3); border-color: rgba(34,211,160,.3);  background: rgba(34,211,160,.07); }
+.tag-amber { color: var(--accent4); border-color: rgba(245,158,11,.3);  background: rgba(245,158,11,.07); }
+.tag-rose  { color: var(--accent5); border-color: rgba(244,63,94,.3);   background: rgba(244,63,94,.07); }
+.tag-purple{ color: var(--accent2); border-color: rgba(168,85,247,.3);  background: rgba(168,85,247,.07); }
+
+/* ── DIVIDER ── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 30%, var(--border) 70%, transparent);
+  margin: 2rem 0;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 3rem;
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--muted);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px) {
+  .topics-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.5rem; }
+  .section-header { flex-direction: column; gap: .5rem; }
+  .section-num { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="hero-badge">Complete Beginner's Roadmap</div>
+  <h1>Master <span>DevOps</span><br>From Scratch</h1>
+  <p>72 topics explained in plain English, with real-world analogies, code examples, and practical scenarios — no prior experience needed.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">72</span><span class="stat-label">Topics</span></div>
+    <div class="stat"><span class="stat-num">10</span><span class="stat-label">Sections</span></div>
+    <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Examples</span></div>
+  </div>
+  <div class="scroll-hint">↓ scroll to start learning</div>
+</section>
+
+<!-- ══════════════ NAV ══════════════ -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-logo">DevOps/Guide</div>
+    <a href="#s1"><span class="nav-num">1</span> Fundamentals</a>
+    <a href="#s2"><span class="nav-num">2</span> OS & Networking</a>
+    <a href="#s3"><span class="nav-num">3</span> Version Control</a>
+    <a href="#s4"><span class="nav-num">4</span> CI/CD</a>
+    <a href="#s5"><span class="nav-num">5</span> IaC</a>
+    <a href="#s6"><span class="nav-num">6</span> Containers</a>
+    <a href="#s7"><span class="nav-num">7</span> Monitoring</a>
+    <a href="#s8"><span class="nav-num">8</span> Security</a>
+    <a href="#s9"><span class="nav-num">9</span> Cloud</a>
+    <a href="#s10"><span class="nav-num">10</span> Best Practices</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════════════
+     SECTION 1 — FUNDAMENTALS OF DEVOPS
+══════════════════════════════════════════ -->
+<section class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-block">
+      <h2>Fundamentals of DevOps</h2>
+      <p>Understand the philosophy, culture, and mindset that makes software teams fast, reliable, and collaborative.</p>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <!-- 1 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#01</span><span class="card-title">DevOps Principles</span></div>
+      <div class="card-body">
+        <p>DevOps is a set of practices that combines software <strong>Dev</strong>elopment and IT <strong>Op</strong>erations. The goal is to shorten the time it takes to deliver working software while keeping it reliable and high-quality.</p>
+        <div class="analogy"><span class="analogy-label">🏗️ Analogy</span>Imagine a restaurant where the chefs (developers) and waiters (operations) used to work in total isolation. DevOps is like having them work as one team — the chef knows the customer's table, the waiter knows what's cooking. Everything moves faster.</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>Netflix deploys code hundreds of times per day. Because developers and operations work together under DevOps principles, a new feature can go from an engineer's laptop to millions of users in hours — not months.</div>
+        <ul class="key-points">
+          <li>Break down silos between dev and ops teams</li>
+          <li>Automate repetitive tasks (testing, deployment)</li>
+          <li>Measure everything — speed, errors, uptime</li>
+          <li>Continuously improve processes</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-blue">philosophy</span><span class="tag tag-green">culture</span></div>
+    </div>
+
+    <!-- 2 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#02</span><span class="card-title">DevOps Culture</span></div>
+      <div class="card-body">
+        <p>Culture is about how people think and behave. DevOps culture means teams share responsibility, communicate openly, and learn from failures instead of blaming each other.</p>
+        <div class="analogy"><span class="analogy-label">🏀 Analogy</span>Think of a basketball team. Nobody says "that's not my job." Everyone communicates, covers for each other, and they win or lose together. That's DevOps culture — shared ownership.</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>Amazon famously uses "two-pizza teams" — small teams that own their service end-to-end. They build it, deploy it, and support it. If it breaks at 3am, the team that wrote the code gets paged — not a separate ops department.</div>
+        <ul class="key-points">
+          <li>Blameless post-mortems after incidents</li>
+          <li>"You build it, you run it" mentality</li>
+          <li>Trust, transparency, and psychological safety</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-green">culture</span><span class="tag tag-purple">teamwork</span></div>
+    </div>
+
+    <!-- 3 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#03</span><span class="card-title">DevOps Mindset</span></div>
+      <div class="card-body">
+        <p>The DevOps mindset is about thinking in systems: how does a change in one place affect everything else? It values automation over manual work, fast feedback over slow reports, and experimentation over fear of failure.</p>
+        <div class="analogy"><span class="analogy-label">🧠 Analogy</span>A factory engineer doesn't just fix one broken machine — they redesign the assembly line to prevent breakdowns. DevOps engineers think the same way: don't just fix the bug, fix the process that let the bug slip through.</div>
+        <ul class="key-points">
+          <li>Prefer automation over repetitive manual work</li>
+          <li>Treat infrastructure like software (code it)</li>
+          <li>Fail fast and learn — small experiments beat big bets</li>
+          <li>Think about the whole system, not just your part</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-amber">mindset</span><span class="tag tag-blue">automation</span></div>
+    </div>
+
+    <!-- 4 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#04</span><span class="card-title">Three Ways (Flow, Feedback, Learning)</span></div>
+      <div class="card-body">
+        <p>From the book "The DevOps Handbook," the Three Ways are the foundational principles behind all DevOps practices:</p>
+        <div class="diagram">Developer → Build → Test → Deploy → Customer
+    ←←←←←← Feedback loop ←←←←←←←
+         Continuous Learning & Improvement</div>
+        <ul class="key-points">
+          <li><strong>Flow:</strong> Make work move fast, left to right (dev → ops → customer)</li>
+          <li><strong>Feedback:</strong> Get information back quickly so you can fix problems early</li>
+          <li><strong>Learning:</strong> Turn every mistake into an improvement</li>
+        </ul>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>A bank's app crashes on payday. With the Three Ways: (1) they deploy a fix in 30 minutes instead of 3 days, (2) monitoring alerts them before customers even notice, (3) they hold a blameless review to prevent it happening again.</div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">framework</span><span class="tag tag-green">feedback</span></div>
+    </div>
+
+    <!-- 5 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#05</span><span class="card-title">Lean & Agile Basics</span></div>
+      <div class="card-body">
+        <p>DevOps builds on Lean (eliminate waste) and Agile (work in short cycles). Agile teams work in "sprints" — 1-2 week bursts where they build, test, and review a small chunk of work. Lean removes anything that doesn't add value to the customer.</p>
+        <div class="analogy"><span class="analogy-label">🏭 Analogy</span>Lean comes from Toyota's manufacturing system. Instead of building 10,000 cars then checking quality at the end, Toyota checks quality at every step. Agile software teams do the same — test early, test often.</div>
+        <ul class="key-points">
+          <li>Agile: work in short sprints (1–2 weeks)</li>
+          <li>Lean: eliminate waste, deliver only what matters</li>
+          <li>Both value customer feedback over internal assumptions</li>
+          <li>DevOps extends these to the delivery pipeline</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-amber">agile</span><span class="tag tag-green">lean</span></div>
+    </div>
+
+    <!-- 6 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#06</span><span class="card-title">People, Process & Technology</span></div>
+      <div class="card-body">
+        <p>DevOps success depends on all three pillars working together. Technology tools alone can't fix a broken culture. A great process falls apart without the right tools. And perfect tools mean nothing if people don't know how to use them.</p>
+        <div class="diagram">     PEOPLE          PROCESS       TECHNOLOGY
+  (Culture, Skills) → (Workflows) → (Tools, Automation)
+        ↑__________________________|</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>A company buys Kubernetes (technology) but their teams don't collaborate (people) and have no deployment process (process). Result: chaos. DevOps requires all three to align.</div>
+        <ul class="key-points">
+          <li>People: train teams, build empathy, hire for collaboration</li>
+          <li>Process: define clear workflows and standards</li>
+          <li>Technology: choose tools that automate and measure</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-purple">people</span><span class="tag tag-blue">process</span><span class="tag tag-green">tools</span></div>
+    </div>
+
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 2 — OS & NETWORKING
+══════════════════════════════════════════ -->
+<section class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-block">
+      <h2>Operating Systems & Networking</h2>
+      <p>The technical foundations every DevOps engineer needs — from the command line to how the internet works.</p>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <!-- 7 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#07</span><span class="card-title">Linux Fundamentals</span></div>
+      <div class="card-body">
+        <p>Linux is the operating system powering ~96% of the world's servers. As a DevOps engineer, you'll live in the Linux terminal. Understanding files, permissions, processes, and packages is essential.</p>
+        <div class="analogy"><span class="analogy-label">🗂️ Analogy</span>Linux is like a giant filing cabinet. Everything — configs, logs, programs — is a file. Once you know how to navigate the cabinet (file system), you can find and fix anything.</div>
+        <div class="code-block"><span class="code-label">Essential Linux Commands</span><pre>ls -la          # list files with details
+cd /var/log     # navigate to logs folder
+cat app.log     # read a file
+grep "ERROR" app.log  # search for errors
+ps aux          # list running processes
+kill -9 1234    # kill process by ID
+chmod 755 script.sh   # set file permissions
+sudo apt install nginx # install a package</pre></div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>Your web server is slow at 2am. You SSH into the server, run <code>top</code> to see CPU usage, <code>df -h</code> to check disk space, and <code>tail -f /var/log/nginx/error.log</code> to watch errors live. All without a GUI.</div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">linux</span><span class="tag tag-amber">terminal</span></div>
+    </div>
+
+    <!-- 8 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#08</span><span class="card-title">Shell Scripting (Bash)</span></div>
+      <div class="card-body">
+        <p>A shell script is a program written for the terminal. Instead of typing 20 commands every morning, you write them once in a script and run it with one command. Bash is the most common shell on Linux.</p>
+        <div class="code-block"><span class="code-label">Bash Script Example — Deploy App</span><pre>#!/bin/bash
+echo "Starting deployment..."
+
+# Pull latest code
+git pull origin main
+
+# Install dependencies
+npm install
+
+# Restart the app server
+pm2 restart myapp
+
+echo "Deployment done! ✓"</pre></div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>A startup deploys their app 10 times a day. Without a script: 15 manual steps, 5 minutes each, error-prone. With a Bash script: one command, 30 seconds, same result every time.</div>
+        <ul class="key-points">
+          <li>Automate backups, deployments, cleanups</li>
+          <li>Use variables, loops, and conditionals in scripts</li>
+          <li>Schedule scripts with <code>cron</code> to run automatically</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-green">bash</span><span class="tag tag-blue">automation</span></div>
+    </div>
+
+    <!-- 9 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#09</span><span class="card-title">Networking Basics</span></div>
+      <div class="card-body">
+        <p>Networking is how computers talk to each other. Every request from your browser to a website travels through a network. DevOps engineers configure and troubleshoot these paths.</p>
+        <div class="diagram">Your Browser → Router → ISP → Internet → Server
+         (IP packet travels through the network)</div>
+        <div class="analogy"><span class="analogy-label">📬 Analogy</span>Networking is like postal mail. Every computer has an address (IP). Data is broken into packets (envelopes). Routers are post offices that forward packets to the right destination. TCP ensures all envelopes arrive and nothing is lost.</div>
+        <ul class="key-points">
+          <li><strong>IP Address:</strong> Unique number identifying a device (e.g., 192.168.1.10)</li>
+          <li><strong>Port:</strong> Like an apartment number — 80=HTTP, 443=HTTPS, 22=SSH</li>
+          <li><strong>TCP vs UDP:</strong> TCP is reliable (like registered mail), UDP is fast but lossy</li>
+          <li><strong>Subnet:</strong> A smaller network inside a larger one</li>
+        </ul>
+        <div class="code-block"><span class="code-label">Useful Networking Commands</span><pre>ping google.com        # test connectivity
+curl -I https://site.com  # check HTTP headers
+netstat -tulpn         # list open ports
+traceroute google.com  # trace network path
+nslookup google.com    # DNS lookup</pre></div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">networking</span><span class="tag tag-amber">TCP/IP</span></div>
+    </div>
+
+    <!-- 10 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#10</span><span class="card-title">HTTP/HTTPS & DNS</span></div>
+      <div class="card-body">
+        <p>HTTP (HyperText Transfer Protocol) is how browsers and servers talk. HTTPS is the secure version (encrypted). DNS translates human-readable domain names into IP addresses.</p>
+        <div class="analogy"><span class="analogy-label">📖 Analogy</span>DNS is like a phone book. You look up "google.com" and it gives you back "142.250.80.46" — the actual address computers use. Without DNS, you'd have to memorize IP addresses for every website.</div>
+        <div class="diagram"> Browser types: www.myapp.com
+        ↓
+  DNS Server: "That's 104.21.50.100"
+        ↓
+  Browser connects to 104.21.50.100:443 (HTTPS)
+        ↓
+  Server responds with HTML page</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>Your company launches a new server. You update your DNS record to point your domain to the new IP. Within minutes (after DNS propagates globally), all visitors go to the new server — no user action needed.</div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">HTTP</span><span class="tag tag-green">DNS</span><span class="tag tag-amber">security</span></div>
+    </div>
+
+    <!-- 11 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#11</span><span class="card-title">Firewalls & Security Groups</span></div>
+      <div class="card-body">
+        <p>A firewall is a gatekeeper that controls which network traffic is allowed in or out of a server. In cloud environments (like AWS), these are called "Security Groups" — rules that say which ports and IPs can connect.</p>
+        <div class="analogy"><span class="analogy-label">🚪 Analogy</span>A firewall is like a nightclub bouncer with a list. Port 443 (HTTPS)? Come in. Port 22 (SSH) from your office IP? Come in. Random traffic from unknown IPs trying to access your database? Blocked.</div>
+        <div class="code-block"><span class="code-label">UFW Firewall Rules (Linux)</span><pre># Allow SSH from anywhere
+ufw allow 22/tcp
+
+# Allow HTTPS traffic
+ufw allow 443/tcp
+
+# Block everything else
+ufw default deny incoming
+ufw enable</pre></div>
+        <ul class="key-points">
+          <li>Only open ports that are absolutely needed</li>
+          <li>Restrict database ports to internal traffic only</li>
+          <li>Cloud security groups are stateful — response traffic auto-allowed</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-rose">security</span><span class="tag tag-blue">firewall</span></div>
+    </div>
+
+    <!-- 12 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#12</span><span class="card-title">Load Balancing & Proxies</span></div>
+      <div class="card-body">
+        <p>A load balancer distributes incoming requests across multiple servers so no single server gets overwhelmed. A proxy server sits between clients and servers, often used for caching, SSL termination, or security.</p>
+        <div class="analogy"><span class="analogy-label">🏦 Analogy</span>Imagine a bank with 10 tellers. A greeter (load balancer) directs each customer to the next available teller. No one teller gets swamped. If one teller calls in sick (server fails), the greeter simply stops sending people to that window.</div>
+        <div class="diagram">      Client Requests (1000/sec)
+              ↓
+       [ Load Balancer ] ← Nginx / AWS ALB
+      /       |        \
+  Server1  Server2  Server3
+  (333/s)  (333/s)  (334/s)</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>A news site goes viral. Traffic spikes from 100 to 50,000 users. The load balancer automatically routes traffic across 20 servers. Without it, a single server would crash and the site goes down.</div>
+      </div>
+      <div class="tags"><span class="tag tag-green">nginx</span><span class="tag tag-blue">scaling</span><span class="tag tag-amber">proxy</span></div>
+    </div>
+
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 3 — VERSION CONTROL
+══════════════════════════════════════════ -->
+<section class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-block">
+      <h2>Version Control & Collaboration</h2>
+      <p>Track every change to your code, collaborate without chaos, and roll back when things break.</p>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <!-- 13 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#13</span><span class="card-title">Git Fundamentals</span></div>
+      <div class="card-body">
+        <p>Git is a version control system — it tracks every change ever made to your code. You can see who changed what, when, and why. And you can roll back to any previous version.</p>
+        <div class="analogy"><span class="analogy-label">📸 Analogy</span>Git is like infinite save points in a video game. Every "commit" is a save point. If you mess up your code, you can travel back to any previous save point instantly.</div>
+        <div class="code-block"><span class="code-label">Core Git Workflow</span><pre>git init              # start tracking a project
+git add .             # stage all changes
+git commit -m "Add login feature"  # save a snapshot
+git log --oneline     # see history
+git diff              # see what changed
+git checkout abc123   # go back to a specific commit</pre></div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>A developer accidentally deletes critical code and saves the file. Without Git: disaster. With Git: <code>git revert HEAD</code> brings everything back in seconds.</div>
+      </div>
+      <div class="tags"><span class="tag tag-amber">git</span><span class="tag tag-blue">version control</span></div>
+    </div>
+
+    <!-- 14 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#14</span><span class="card-title">GitHub / GitLab Basics</span></div>
+      <div class="card-body">
+        <p>GitHub and GitLab are cloud platforms that host Git repositories. They add collaboration features: pull requests, code reviews, issue tracking, and CI/CD pipelines on top of Git.</p>
+        <div class="analogy"><span class="analogy-label">📁 Analogy</span>Git is the tool (like Microsoft Word's track changes). GitHub is the cloud storage and collaboration platform (like Google Docs) — it stores your work online and lets teams work on it together.</div>
+        <div class="code-block"><span class="code-label">Push Code to GitHub</span><pre># Connect local repo to GitHub
+git remote add origin https://github.com/you/repo.git
+
+# Push your code to the cloud
+git push -u origin main
+
+# Clone someone else's repo
+git clone https://github.com/org/project.git</pre></div>
+        <ul class="key-points">
+          <li>GitHub: most popular, great for open source</li>
+          <li>GitLab: great self-hosted option, built-in CI/CD</li>
+          <li>Both offer Issues, Projects, wikis, and code reviews</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-blue">github</span><span class="tag tag-purple">gitlab</span></div>
+    </div>
+
+    <!-- 15 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#15</span><span class="card-title">Branching Strategies</span></div>
+      <div class="card-body">
+        <p>A branch is a separate copy of your code where you can work on a feature without affecting the main codebase. Once your feature is ready and tested, you merge it back.</p>
+        <div class="diagram">main:    A──B──────────────────M
+                               \              /
+feature/login:        C──D──E──F</div>
+        <div class="analogy"><span class="analogy-label">🌳 Analogy</span>Think of a tree. The trunk (main branch) is the stable code. Branches grow out for each new feature. When a branch is healthy and complete, it merges back into the trunk.</div>
+        <div class="code-block"><span class="code-label">Branching Workflow</span><pre>git checkout -b feature/user-auth  # create branch
+# ... write code ...
+git add . && git commit -m "Add auth"
+git push origin feature/user-auth
+# Open Pull Request on GitHub → review → merge</pre></div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>Facebook uses thousands of feature branches at once. Each engineer works in isolation, then merges their tested feature. The main branch always stays stable and deployable.</div>
+      </div>
+      <div class="tags"><span class="tag tag-green">branching</span><span class="tag tag-amber">gitflow</span></div>
+    </div>
+
+    <!-- 16 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#16</span><span class="card-title">Pull Requests & Code Reviews</span></div>
+      <div class="card-body">
+        <p>A Pull Request (PR) is a formal request to merge your branch into the main branch. Before merging, teammates review your code, suggest improvements, and approve it. This catches bugs before they reach production.</p>
+        <div class="analogy"><span class="analogy-label">✍️ Analogy</span>A PR is like submitting an essay to a professor before it's published. The professor (reviewer) checks for mistakes, suggests improvements, and approves it. Only then does it become "official."</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>At Google, even senior engineers' code goes through review. Studies show that code review catches 60–90% of bugs before they ever reach users, saving hours of debugging later.</div>
+        <ul class="key-points">
+          <li>PR description: explain what changed and why</li>
+          <li>Reviewers check logic, security, style, tests</li>
+          <li>Use "Request Changes" vs "Approve" — no rubber-stamping</li>
+          <li>Small PRs (under 400 lines) get better reviews</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-purple">code review</span><span class="tag tag-blue">PR</span></div>
+    </div>
+
+    <!-- 17 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#17</span><span class="card-title">Merge Conflicts Resolution</span></div>
+      <div class="card-body">
+        <p>A merge conflict happens when two people edit the same line of code in different branches. Git can't decide which version to keep, so it asks you to resolve it manually.</p>
+        <div class="code-block"><span class="code-label">What a Merge Conflict Looks Like</span><pre><<<<<<< HEAD (your version)
+  const timeout = 5000;
+=======
+  const timeout = 3000;
+>>>>>>> feature/perf-improvements
+
+# You decide: pick one, or combine both
+  const timeout = 4000; // compromise
+# Then: git add . && git commit</pre></div>
+        <div class="analogy"><span class="analogy-label">🤝 Analogy</span>Two people edit the same sentence in a shared Google Doc at the same time. Google asks "Which version do you want to keep?" Merge conflicts are Git's version of that dialog.</div>
+      </div>
+      <div class="tags"><span class="tag tag-rose">conflicts</span><span class="tag tag-amber">git</span></div>
+    </div>
+
+    <!-- 18 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#18</span><span class="card-title">Issue Tracking (Jira, etc.)</span></div>
+      <div class="card-body">
+        <p>Issue trackers like Jira, GitHub Issues, or Linear are where teams document bugs, feature requests, and tasks. Every piece of work gets a ticket — a written record of what needs to be done, by whom, and when.</p>
+        <div class="analogy"><span class="analogy-label">📋 Analogy</span>Jira is a digital to-do board. Every task is a card. Cards move across columns: "To Do" → "In Progress" → "Done." The whole team can see what's being worked on and what's blocked.</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>A user reports a payment bug. A Jira ticket is created, linked to a Git branch named <code>fix/JIRA-404-payment-error</code>. When the PR merges, the ticket automatically closes. Full traceability from bug report to fix.</div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">jira</span><span class="tag tag-green">project mgmt</span></div>
+    </div>
+
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 4 — CI/CD
+══════════════════════════════════════════ -->
+<section class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-block">
+      <h2>CI/CD — Continuous Integration & Delivery</h2>
+      <p>Automate the entire path from a developer's commit to running software in production.</p>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <!-- 19 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#19</span><span class="card-title">CI/CD Concepts</span></div>
+      <div class="card-body">
+        <p><strong>CI (Continuous Integration):</strong> Every code change is automatically built and tested. <strong>CD (Continuous Delivery/Deployment):</strong> Tested code is automatically deployed to staging or production.</p>
+        <div class="diagram">Code Commit
+    ↓
+[CI] Build → Unit Tests → Integration Tests
+    ↓ (if all pass)
+[CD] Deploy to Staging → Acceptance Tests
+    ↓ (if approved)
+    Deploy to Production ✓</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>Shopify runs CI/CD on thousands of commits per day. When an engineer pushes code, automated tests run in minutes. If anything fails, the pipeline stops and nobody's bad code reaches customers.</div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">CI/CD</span><span class="tag tag-green">automation</span></div>
+    </div>
+
+    <!-- 20 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#20</span><span class="card-title">Jenkins Pipelines</span></div>
+      <div class="card-body">
+        <p>Jenkins is an open-source automation server. You define "pipelines" — scripts that describe exactly how to build, test, and deploy your code. Jenkins runs these automatically on every code push.</p>
+        <div class="code-block"><span class="code-label">Jenkinsfile Example</span><pre>pipeline {
+  agent any
+  stages {
+    stage('Build') {
+      steps { sh 'npm install && npm run build' }
+    }
+    stage('Test') {
+      steps { sh 'npm test' }
+    }
+    stage('Deploy') {
+      steps { sh './deploy.sh production' }
+    }
+  }
+}</pre></div>
+        <div class="analogy"><span class="analogy-label">🤖 Analogy</span>Jenkins is like a robot factory worker. You write instructions (Jenkinsfile) once. After that, Jenkins reads the instructions and performs every build, test, and deployment automatically — no human needed.</div>
+      </div>
+      <div class="tags"><span class="tag tag-amber">jenkins</span><span class="tag tag-blue">pipeline</span></div>
+    </div>
+
+    <!-- 21 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#21</span><span class="card-title">GitLab CI Basics</span></div>
+      <div class="card-body">
+        <p>GitLab has CI/CD built in. You add a <code>.gitlab-ci.yml</code> file to your repo and GitLab automatically runs your pipeline on every push — no separate server needed.</p>
+        <div class="code-block"><span class="code-label">.gitlab-ci.yml Example</span><pre>stages:
+  - build
+  - test
+  - deploy
+
+build-job:
+  stage: build
+  script:
+    - echo "Building app..."
+    - npm install
+
+test-job:
+  stage: test
+  script:
+    - npm test
+
+deploy-job:
+  stage: deploy
+  script:
+    - ./deploy.sh
+  only:
+    - main   # only deploy from main branch</pre></div>
+      </div>
+      <div class="tags"><span class="tag tag-purple">gitlab</span><span class="tag tag-green">yaml</span></div>
+    </div>
+
+    <!-- 22 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#22</span><span class="card-title">GitHub Actions Workflows</span></div>
+      <div class="card-body">
+        <p>GitHub Actions lets you define automated workflows right inside GitHub. Trigger them on push, PR, schedule, or manually. Thousands of pre-built "actions" are available in the marketplace.</p>
+        <div class="code-block"><span class="code-label">.github/workflows/deploy.yml</span><pre>name: Deploy App
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Install deps
+        run: npm install
+      - name: Run tests
+        run: npm test
+      - name: Deploy
+        run: ./deploy.sh
+        env:
+          API_KEY: ${{ secrets.API_KEY }}</pre></div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>Every time a developer merges a PR to main, GitHub Actions automatically runs tests, builds a Docker image, pushes it to a registry, and deploys to AWS — all in about 3 minutes.</div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">github</span><span class="tag tag-green">actions</span></div>
+    </div>
+
+    <!-- 23 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#23</span><span class="card-title">Build Automation</span></div>
+      <div class="card-body">
+        <p>Build automation means scripting the process of compiling code, bundling assets, running linters, and generating artifacts — so it's reproducible and doesn't rely on a developer's local setup.</p>
+        <div class="analogy"><span class="analogy-label">🏭 Analogy</span>An IKEA factory doesn't have a carpenter hand-assemble each chair. Machines follow exact blueprints every time. Build automation does this for software — same output every time, no "it works on my machine."</div>
+        <ul class="key-points">
+          <li><strong>Make/Makefile:</strong> classic Unix build tool</li>
+          <li><strong>npm scripts:</strong> build/test/lint for JavaScript</li>
+          <li><strong>Maven/Gradle:</strong> for Java projects</li>
+          <li><strong>Docker build:</strong> packages app + environment together</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-amber">build</span><span class="tag tag-blue">automation</span></div>
+    </div>
+
+    <!-- 24 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#24</span><span class="card-title">Pipeline Stages</span></div>
+      <div class="card-body">
+        <p>A pipeline is divided into stages — discrete steps that each do one job. If any stage fails, the pipeline stops. This catches problems as early (and cheaply) as possible.</p>
+        <div class="diagram">Source → Build → Unit Test → Integration Test
+    → Security Scan → Deploy Staging → Smoke Test
+    → Deploy Production → Monitor</div>
+        <ul class="key-points">
+          <li>Fail fast: put cheap/fast checks first</li>
+          <li>Each stage is independent and can run in parallel</li>
+          <li>Artifacts pass between stages (build output → test → deploy)</li>
+          <li>Gate production with manual approval if needed</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-blue">pipeline</span><span class="tag tag-green">stages</span></div>
+    </div>
+
+    <!-- 25 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#25</span><span class="card-title">Automated Testing</span></div>
+      <div class="card-body">
+        <p>Automated tests are code that tests your code. They run in the CI pipeline and instantly tell you if a change broke something. Types: Unit (one function), Integration (multiple components), End-to-End (full user flows).</p>
+        <div class="diagram">Testing Pyramid:
+        /\
+       /E2E\         ← few, slow, expensive
+      /------\
+     /Integr. \      ← moderate
+    /----------\
+   /  Unit Tests \   ← many, fast, cheap
+  /--------------\</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>Airbnb has tens of thousands of automated tests. When a developer changes the booking price calculation, tests run in 4 minutes and immediately flag that checkout totals are now wrong — before any real customer sees it.</div>
+      </div>
+      <div class="tags"><span class="tag tag-green">testing</span><span class="tag tag-blue">quality</span></div>
+    </div>
+
+    <!-- 26 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#26</span><span class="card-title">Artifact Management</span></div>
+      <div class="card-body">
+        <p>An artifact is the output of a build — a compiled binary, Docker image, npm package, or zip file. Artifact management means storing these in a registry so they can be versioned, shared, and deployed reliably.</p>
+        <div class="analogy"><span class="analogy-label">📦 Analogy</span>A software artifact is like a manufactured product. JFrog Artifactory or AWS ECR is the warehouse. Instead of rebuilding from scratch each time, you pull the tested, versioned package from the warehouse.</div>
+        <ul class="key-points">
+          <li>Docker images → Docker Hub / AWS ECR / GCR</li>
+          <li>npm packages → npm Registry / Artifactory</li>
+          <li>Maven JARs → Nexus / Artifactory</li>
+          <li>Version artifacts: <code>myapp:1.4.2</code> — never overwrite!</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-amber">artifacts</span><span class="tag tag-purple">registry</span></div>
+    </div>
+
+    <!-- 27 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#27</span><span class="card-title">Deployment Strategies</span></div>
+      <div class="card-body">
+        <p>How you roll out new versions of software determines how much risk your users face if something goes wrong. Different strategies trade speed for safety.</p>
+        <ul class="key-points">
+          <li><strong>Big Bang:</strong> Replace everything at once — risky but simple</li>
+          <li><strong>Rolling:</strong> Update servers one-by-one — gradual</li>
+          <li><strong>Blue-Green:</strong> Two identical envs, switch traffic instantly</li>
+          <li><strong>Canary:</strong> Send 5% of users to new version, watch metrics</li>
+          <li><strong>Feature Flags:</strong> Code is deployed but feature is hidden</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-blue">deployment</span><span class="tag tag-green">strategy</span></div>
+    </div>
+
+    <!-- 28 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#28</span><span class="card-title">Blue-Green Deployment</span></div>
+      <div class="card-body">
+        <p>Run two identical production environments (Blue = current, Green = new). Deploy to Green, test it, then switch the load balancer to send all traffic to Green. Blue stays idle as an instant rollback option.</p>
+        <div class="diagram">Users → Load Balancer → BLUE (v1.0) [active]
+                      → GREEN (v1.1) [idle, being tested]
+
+After switch:
+Users → Load Balancer → BLUE (v1.0) [idle = rollback]
+                      → GREEN (v1.1) [active ✓]</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>eBay uses blue-green deployments. If the new version has a critical bug, they flip the load balancer back to the old version in seconds — zero downtime rollback.</div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">blue-green</span><span class="tag tag-green">zero-downtime</span></div>
+    </div>
+
+    <!-- 29 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#29</span><span class="card-title">Canary Deployment</span></div>
+      <div class="card-body">
+        <p>A canary deployment sends a small percentage of real traffic (1–5%) to the new version. If metrics look good (no errors, normal latency), gradually increase to 100%. If something's wrong, only a tiny fraction of users was affected.</p>
+        <div class="analogy"><span class="analogy-label">🐦 Analogy</span>Coal miners used to send a canary bird into mines. If the canary died, there was poisonous gas and miners stayed out. Canary deployments test new code with a small "canary" group of users before full rollout.</div>
+        <div class="diagram">100% Users → v1.0 (old, stable)
+
+After canary:
+  95% → v1.0  │  5% → v1.1 (canary)
+              ↓
+         Monitor metrics...
+              ↓
+  0% → v1.0  │  100% → v1.1 (full rollout)</div>
+      </div>
+      <div class="tags"><span class="tag tag-amber">canary</span><span class="tag tag-blue">gradual rollout</span></div>
+    </div>
+
+    <!-- 30 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#30</span><span class="card-title">Rollback Strategies</span></div>
+      <div class="card-body">
+        <p>A rollback is reverting to the previous version when a deployment causes problems. A good rollback strategy means you can undo a bad deployment in minutes, not hours.</p>
+        <div class="analogy"><span class="analogy-label">⏪ Analogy</span>Rollbacks are like "Ctrl+Z" for your production server. Something went wrong? Undo it. The key is having this planned before something goes wrong — not scrambling when the alarm sounds.</div>
+        <ul class="key-points">
+          <li>Keep the previous version's artifacts ready</li>
+          <li>Database migrations need rollback scripts too</li>
+          <li>Blue-Green makes rollback trivial — just re-flip the switch</li>
+          <li>Define a "rollback threshold" — e.g., error rate &gt; 2%</li>
+        </ul>
+        <div class="code-block"><span class="code-label">Kubernetes Rollback</span><pre>kubectl rollout undo deployment/myapp
+# Instantly reverts to previous version</pre></div>
+      </div>
+      <div class="tags"><span class="tag tag-rose">rollback</span><span class="tag tag-amber">recovery</span></div>
+    </div>
+
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 5 — IaC
+══════════════════════════════════════════ -->
+<section class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-block">
+      <h2>Infrastructure as Code (IaC)</h2>
+      <p>Manage servers, networks, and cloud resources by writing code — reproducible, versioned, and automated.</p>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <!-- 31 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#31</span><span class="card-title">Terraform Fundamentals</span></div>
+      <div class="card-body">
+        <p>Terraform lets you write code to provision cloud infrastructure — servers, databases, networks — on AWS, Azure, GCP, or any cloud. Instead of clicking around a console, you write declarative config files.</p>
+        <div class="code-block"><span class="code-label">main.tf — Create an AWS EC2 Server</span><pre>provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_instance" "web" {
+  ami           = "ami-0c55b159cbfafe1f0"
+  instance_type = "t2.micro"
+
+  tags = {
+    Name = "MyWebServer"
+  }
+}
+# Run: terraform init → terraform plan → terraform apply</pre></div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>Slack manages hundreds of AWS resources with Terraform. When they need to duplicate their infrastructure for a new region, they rerun the same Terraform code — 500 resources provisioned in minutes, not weeks.</div>
+      </div>
+      <div class="tags"><span class="tag tag-purple">terraform</span><span class="tag tag-blue">IaC</span><span class="tag tag-green">AWS</span></div>
+    </div>
+
+    <!-- 32 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#32</span><span class="card-title">Ansible Basics</span></div>
+      <div class="card-body">
+        <p>Ansible automates server configuration. Once a server exists, Ansible connects over SSH and runs "playbooks" — YAML files that describe how to configure it: install software, set up users, configure services.</p>
+        <div class="analogy"><span class="analogy-label">📋 Analogy</span>Ansible is like a recipe card for servers. "Install Nginx, create a user called 'deploy', copy this config file, start the service." Run the playbook on 1 server or 1000 servers — same result every time.</div>
+        <div class="code-block"><span class="code-label">Ansible Playbook — Install Nginx</span><pre>---
+- hosts: webservers
+  become: yes   # run as sudo
+  tasks:
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Start Nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes</pre></div>
+      </div>
+      <div class="tags"><span class="tag tag-amber">ansible</span><span class="tag tag-green">configuration</span></div>
+    </div>
+
+    <!-- 33 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#33</span><span class="card-title">CloudFormation (AWS)</span></div>
+      <div class="card-body">
+        <p>AWS CloudFormation is AWS's native IaC service. You write JSON or YAML templates describing your AWS infrastructure, and CloudFormation creates and manages it for you.</p>
+        <div class="code-block"><span class="code-label">CloudFormation Template Snippet</span><pre>Resources:
+  MyS3Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: my-app-assets
+      AccessControl: Private
+
+  MyEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t2.micro
+      ImageId: ami-0c55b159cbfafe1f0</pre></div>
+        <ul class="key-points">
+          <li>Native AWS integration — understands all AWS services</li>
+          <li>Handles dependencies automatically (creates VPC before subnet)</li>
+          <li>Terraform is multi-cloud; CloudFormation is AWS-only</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-amber">AWS</span><span class="tag tag-blue">CloudFormation</span></div>
+    </div>
+
+    <!-- 34 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#34</span><span class="card-title">ARM/Bicep (Azure)</span></div>
+      <div class="card-body">
+        <p>ARM (Azure Resource Manager) templates are Azure's IaC format. Bicep is a cleaner, simpler language that compiles to ARM. Use them to create Azure virtual machines, networks, and services as code.</p>
+        <div class="code-block"><span class="code-label">Bicep — Create Azure Storage Account</span><pre>param location string = 'eastus'
+param storageAccountName string = 'mystorage123'
+
+resource storageAccount 'Microsoft.Storage/storageAccounts@2021-06-01' = {
+  name: storageAccountName
+  location: location
+  sku: {
+    name: 'Standard_LRS'
+  }
+  kind: 'StorageV2'
+}</pre></div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">Azure</span><span class="tag tag-purple">Bicep</span></div>
+    </div>
+
+    <!-- 35 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#35</span><span class="card-title">Pulumi (Overview)</span></div>
+      <div class="card-body">
+        <p>Pulumi is like Terraform but you write infrastructure code in real programming languages — Python, TypeScript, Go, or C# — instead of a custom config language. This means you get loops, functions, and all the power of a real language.</p>
+        <div class="code-block"><span class="code-label">Pulumi — Python Example</span><pre>import pulumi_aws as aws
+
+# Create an S3 bucket using Python
+bucket = aws.s3.Bucket("my-bucket",
+    website=aws.s3.BucketWebsiteArgs(
+        index_document="index.html",
+    ))
+
+pulumi.export("bucket_name", bucket.id)</pre></div>
+        <div class="analogy"><span class="analogy-label">🐍 Analogy</span>Terraform uses its own language (HCL). Pulumi lets you use Python or TypeScript. It's like the difference between using a special remote control vs programming the TV directly with code.</div>
+      </div>
+      <div class="tags"><span class="tag tag-green">pulumi</span><span class="tag tag-blue">multi-cloud</span></div>
+    </div>
+
+    <!-- 36 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#36</span><span class="card-title">Configuration Management</span></div>
+      <div class="card-body">
+        <p>Configuration management ensures all your servers are configured consistently and stay that way. Tools like Ansible, Chef, and Puppet enforce the desired state — if someone manually changes a server, the tool fixes it back.</p>
+        <div class="analogy"><span class="analogy-label">🌡️ Analogy</span>A thermostat maintains a desired temperature. If the room gets too cold, it turns on heat. If too hot, it cools. Configuration management tools do the same for servers — they keep them in the desired state, automatically.</div>
+        <ul class="key-points">
+          <li><strong>Ansible:</strong> agentless, SSH-based, YAML playbooks</li>
+          <li><strong>Chef:</strong> Ruby-based, agent on each server</li>
+          <li><strong>Puppet:</strong> declarative, great for large enterprises</li>
+          <li>All enforce "desired state" — idempotent (safe to run multiple times)</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-amber">config mgmt</span><span class="tag tag-green">ansible</span></div>
+    </div>
+
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 6 — CONTAINERS & ORCHESTRATION
+══════════════════════════════════════════ -->
+<section class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title-block">
+      <h2>Containers & Orchestration</h2>
+      <p>Package applications with all their dependencies, run them anywhere consistently, and manage them at massive scale.</p>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <!-- 37 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#37</span><span class="card-title">Docker Fundamentals</span></div>
+      <div class="card-body">
+        <p>Docker packages your application and all its dependencies (runtime, libraries, config) into a single unit called a container. The container runs identically on any machine — your laptop, a server, or the cloud.</p>
+        <div class="analogy"><span class="analogy-label">📦 Analogy</span>Before shipping containers, loading cargo onto ships was chaotic. Each item needed special handling. Shipping containers standardized everything — same box, any ship, any port. Docker does this for software.</div>
+        <div class="code-block"><span class="code-label">Basic Docker Commands</span><pre>docker build -t myapp:1.0 .     # build image
+docker run -p 3000:3000 myapp   # run container
+docker ps                       # list running containers
+docker stop abc123              # stop a container
+docker push myapp:1.0           # push to registry</pre></div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>"It works on my machine!" is history with Docker. The same container a developer runs locally is the exact same container that runs in production. No more environment differences causing mysterious bugs.</div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">docker</span><span class="tag tag-green">containers</span></div>
+    </div>
+
+    <!-- 38 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#38</span><span class="card-title">Docker Images</span></div>
+      <div class="card-body">
+        <p>A Docker image is a read-only template used to create containers. Think of it as a snapshot — frozen and versioned. Containers are running instances of images. Images are stored in registries like Docker Hub or AWS ECR.</p>
+        <div class="diagram">Dockerfile → (docker build) → Image
+Image → (docker run) → Container (running)
+Image → (docker push) → Registry (stored)
+Registry → (docker pull) → Any Machine</div>
+        <ul class="key-points">
+          <li>Images are layered — each instruction adds a layer</li>
+          <li>Layers are cached — rebuilds are fast if code hasn't changed</li>
+          <li>Use official base images: <code>node:18-alpine</code>, <code>python:3.11-slim</code></li>
+          <li>Tag versions: <code>myapp:latest</code>, <code>myapp:1.4.2</code></li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-blue">images</span><span class="tag tag-amber">registry</span></div>
+    </div>
+
+    <!-- 39 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#39</span><span class="card-title">Dockerfile Best Practices</span></div>
+      <div class="card-body">
+        <p>A Dockerfile is a recipe for building a Docker image. Best practices keep images small, secure, and fast to build.</p>
+        <div class="code-block"><span class="code-label">Well-Written Dockerfile</span><pre># 1. Use specific base image tag (not :latest)
+FROM node:18-alpine
+
+# 2. Set working directory
+WORKDIR /app
+
+# 3. Copy package files first (cache optimization)
+COPY package*.json ./
+
+# 4. Install dependencies
+RUN npm ci --only=production
+
+# 5. Copy rest of code
+COPY . .
+
+# 6. Run as non-root user (security)
+USER node
+
+# 7. Expose port and define start command
+EXPOSE 3000
+CMD ["node", "server.js"]</pre></div>
+        <ul class="key-points">
+          <li>Use <code>alpine</code> base images — 5MB vs 900MB</li>
+          <li>Never store secrets in Dockerfiles</li>
+          <li>Use <code>.dockerignore</code> to exclude node_modules, .git</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-green">dockerfile</span><span class="tag tag-rose">security</span></div>
+    </div>
+
+    <!-- 40 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#40</span><span class="card-title">Kubernetes Fundamentals</span></div>
+      <div class="card-body">
+        <p>Kubernetes (K8s) orchestrates containers at scale. It manages where containers run, restarts them if they crash, scales them up/down based on demand, and handles networking between them.</p>
+        <div class="analogy"><span class="analogy-label">🚢 Analogy</span>If Docker containers are shipping containers, Kubernetes is the port authority — it decides which ship carries which containers, reroutes if a ship breaks down, and orders more ships when demand spikes.</div>
+        <div class="diagram">Kubernetes Cluster:
+┌──────────────────────────────┐
+│ Master Node (Control Plane)  │
+│  • Scheduler                 │
+│  • API Server                │
+│  • etcd (state storage)      │
+└──────────┬───────────────────┘
+           │
+    ┌──────┴──────┐
+    ▼             ▼
+Worker Node 1  Worker Node 2
+[Pod][Pod]     [Pod][Pod][Pod]</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>Spotify runs Kubernetes managing thousands of microservices. When one pod crashes (a container fails), K8s automatically restarts it in seconds — users never notice.</div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">kubernetes</span><span class="tag tag-green">orchestration</span></div>
+    </div>
+
+    <!-- 41 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#41</span><span class="card-title">Pods, Services & Deployments</span></div>
+      <div class="card-body">
+        <p>The three core Kubernetes building blocks:</p>
+        <ul class="key-points">
+          <li><strong>Pod:</strong> The smallest K8s unit — one or more containers sharing a network</li>
+          <li><strong>Deployment:</strong> Manages a set of identical pods — handles scaling and rolling updates</li>
+          <li><strong>Service:</strong> A stable network endpoint for accessing pods — pods come and go, Service IP stays constant</li>
+        </ul>
+        <div class="code-block"><span class="code-label">Kubernetes Deployment YAML</span><pre>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  replicas: 3        # run 3 copies
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    spec:
+      containers:
+      - name: myapp
+        image: myapp:1.4.2
+        ports:
+        - containerPort: 3000</pre></div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">pods</span><span class="tag tag-green">services</span><span class="tag tag-amber">deployments</span></div>
+    </div>
+
+    <!-- 42 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#42</span><span class="card-title">Helm Charts</span></div>
+      <div class="card-body">
+        <p>Helm is the package manager for Kubernetes. Instead of writing and managing dozens of YAML files, you use a Helm Chart — a template package that can deploy complex applications with one command and customizable values.</p>
+        <div class="analogy"><span class="analogy-label">📦 Analogy</span>Helm is like apt or npm for Kubernetes. Instead of manually configuring everything, you run <code>helm install nginx</code> and a production-ready Nginx with all the right YAML is deployed automatically.</div>
+        <div class="code-block"><span class="code-label">Using Helm</span><pre>helm repo add bitnami https://charts.bitnami.com/bitnami
+helm install my-redis bitnami/redis
+helm upgrade my-redis bitnami/redis --set replicas=3
+helm rollback my-redis 1   # rollback to revision 1</pre></div>
+      </div>
+      <div class="tags"><span class="tag tag-purple">helm</span><span class="tag tag-blue">package mgr</span></div>
+    </div>
+
+    <!-- 43 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#43</span><span class="card-title">Namespaces & Quotas</span></div>
+      <div class="card-body">
+        <p>Kubernetes Namespaces divide a cluster into virtual sub-clusters. Different teams or environments (dev, staging, prod) can share one cluster without interfering with each other. Quotas limit how many resources each namespace can use.</p>
+        <div class="analogy"><span class="analogy-label">🏢 Analogy</span>A namespace is like a floor in an office building. Marketing (dev team) is on floor 2, Engineering (prod) is on floor 5. They share the building (cluster) but have separate spaces with separate budgets (quotas).</div>
+        <div class="code-block"><span class="code-label">Namespace Commands</span><pre>kubectl create namespace dev
+kubectl create namespace production
+
+# Deploy only to dev namespace
+kubectl apply -f app.yaml -n dev
+
+# Set resource quota for a namespace
+kubectl create quota dev-quota \
+  --hard=cpu=4,memory=8Gi -n dev</pre></div>
+      </div>
+      <div class="tags"><span class="tag tag-green">namespaces</span><span class="tag tag-amber">quotas</span></div>
+    </div>
+
+    <!-- 44 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#44</span><span class="card-title">ConfigMaps & Secrets</span></div>
+      <div class="card-body">
+        <p>ConfigMaps store non-sensitive configuration (app settings, feature flags) that pods can read as environment variables or files. Secrets store sensitive data (passwords, API keys) — also for pods, but encrypted at rest.</p>
+        <div class="code-block"><span class="code-label">ConfigMap & Secret Example</span><pre># ConfigMap — non-sensitive config
+kubectl create configmap app-config \
+  --from-literal=LOG_LEVEL=info \
+  --from-literal=MAX_CONNECTIONS=100
+
+# Secret — sensitive data (base64 encoded)
+kubectl create secret generic db-creds \
+  --from-literal=DB_PASSWORD=supersecret123
+
+# Reference in pod:
+env:
+- name: DB_PASSWORD
+  valueFrom:
+    secretKeyRef:
+      name: db-creds
+      key: DB_PASSWORD</pre></div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">configmap</span><span class="tag tag-rose">secrets</span></div>
+    </div>
+
+    <!-- 45 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#45</span><span class="card-title">kubectl Commands</span></div>
+      <div class="card-body">
+        <p><code>kubectl</code> is the command-line tool for interacting with a Kubernetes cluster. It lets you deploy, inspect, debug, and manage everything in K8s.</p>
+        <div class="code-block"><span class="code-label">Essential kubectl Commands</span><pre>kubectl get pods              # list all pods
+kubectl describe pod myapp-xyz # detailed pod info
+kubectl logs myapp-xyz         # see pod logs
+kubectl exec -it myapp-xyz -- sh  # shell into pod
+kubectl apply -f deploy.yaml   # create/update resources
+kubectl delete pod myapp-xyz   # delete a pod
+kubectl scale deploy myapp --replicas=5  # scale up
+kubectl get events             # cluster events</pre></div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>Production pod is crashing. You run <code>kubectl describe pod myapp</code> and see "OOMKilled" — the pod ran out of memory. You update the deployment to increase memory limits and the issue resolves.</div>
+      </div>
+      <div class="tags"><span class="tag tag-amber">kubectl</span><span class="tag tag-blue">CLI</span></div>
+    </div>
+
+    <!-- 46 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#46</span><span class="card-title">K8s Monitoring & Logging</span></div>
+      <div class="card-body">
+        <p>Kubernetes generates massive amounts of metrics and logs. You need visibility into pod health, resource usage, and application errors across potentially hundreds of services.</p>
+        <ul class="key-points">
+          <li><strong>Metrics Server:</strong> CPU/memory usage per pod</li>
+          <li><strong>Prometheus:</strong> scrapes and stores metrics</li>
+          <li><strong>Grafana:</strong> visualizes Prometheus metrics</li>
+          <li><strong>Fluentd/Fluent Bit:</strong> collects and forwards logs</li>
+          <li><strong>Loki:</strong> log aggregation system (like Prometheus for logs)</li>
+        </ul>
+        <div class="code-block"><span class="code-label">Quick Health Check</span><pre>kubectl top pods              # CPU/memory by pod
+kubectl top nodes             # CPU/memory by node
+kubectl get events --sort-by=.metadata.creationTimestamp</pre></div>
+      </div>
+      <div class="tags"><span class="tag tag-green">monitoring</span><span class="tag tag-blue">logging</span></div>
+    </div>
+
+    <!-- 47 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#47</span><span class="card-title">Ingress Controllers</span></div>
+      <div class="card-body">
+        <p>An Ingress controller manages external HTTP/HTTPS traffic into your Kubernetes cluster. It routes requests to the right service based on the URL path or hostname — like a smart reverse proxy for K8s.</p>
+        <div class="diagram">Internet
+   ↓
+Ingress Controller (Nginx/Traefik)
+   ├── /api/*     → api-service:8080
+   ├── /auth/*    → auth-service:3000
+   └── /*         → frontend-service:80</div>
+        <div class="analogy"><span class="analogy-label">🛎️ Analogy</span>An Ingress is like a hotel receptionist. Guests arrive at the main entrance (one IP). The receptionist routes them to the right room (service): "Room 404? Take the elevator to floor 4." One entry point, many destinations.</div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">ingress</span><span class="tag tag-green">routing</span></div>
+    </div>
+
+    <!-- 48 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#48</span><span class="card-title">Scaling (HPA/VPA)</span></div>
+      <div class="card-body">
+        <p>Kubernetes can automatically scale your application based on demand. <strong>HPA (Horizontal Pod Autoscaler)</strong> adds/removes pods. <strong>VPA (Vertical Pod Autoscaler)</strong> adjusts CPU/memory limits per pod.</p>
+        <div class="code-block"><span class="code-label">HPA — Auto-scale Based on CPU</span><pre>apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: myapp-hpa
+spec:
+  scaleTargetRef:
+    kind: Deployment
+    name: myapp
+  minReplicas: 2
+  maxReplicas: 20
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70  # scale when >70% CPU</pre></div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>A ticket sales site sees CPU spike to 90% when a concert goes on sale. HPA automatically launches 15 more pods in 60 seconds. After the rush, it scales back down — you only pay for what you used.</div>
+      </div>
+      <div class="tags"><span class="tag tag-amber">autoscaling</span><span class="tag tag-blue">HPA</span></div>
+    </div>
+
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 7 — MONITORING & LOGGING
+══════════════════════════════════════════ -->
+<section class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-title-block">
+      <h2>Monitoring & Logging</h2>
+      <p>Observe your systems in real-time, catch problems before users do, and understand what happened when things go wrong.</p>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <!-- 49 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#49</span><span class="card-title">Prometheus Monitoring</span></div>
+      <div class="card-body">
+        <p>Prometheus is an open-source monitoring system that scrapes (collects) numeric metrics from your applications and stores them. You query metrics with PromQL to understand system health over time.</p>
+        <div class="analogy"><span class="analogy-label">🩺 Analogy</span>Prometheus is like a doctor taking your vitals every 15 seconds — heart rate (CPU), blood pressure (memory), breathing (request rate). It records everything so you can see trends and catch problems before they become emergencies.</div>
+        <div class="code-block"><span class="code-label">PromQL Query Examples</span><pre># HTTP request rate per second
+rate(http_requests_total[5m])
+
+# 95th percentile response time
+histogram_quantile(0.95, rate(http_duration_seconds_bucket[5m]))
+
+# Memory usage by pod
+container_memory_usage_bytes{pod=~"myapp-.*"}</pre></div>
+      </div>
+      <div class="tags"><span class="tag tag-amber">prometheus</span><span class="tag tag-blue">metrics</span></div>
+    </div>
+
+    <!-- 50 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#50</span><span class="card-title">Grafana Dashboards</span></div>
+      <div class="card-body">
+        <p>Grafana visualizes metrics from Prometheus (and other sources) as beautiful, interactive dashboards. You build panels with graphs, gauges, tables, and alerts — all in a browser-based UI.</p>
+        <div class="analogy"><span class="analogy-label">🎛️ Analogy</span>If Prometheus is the data recorder, Grafana is the cockpit dashboard. Pilots don't read raw sensor data — they look at gauges and indicators. Grafana turns raw metrics into meaningful visuals your whole team can understand.</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>The on-call engineer opens their Grafana dashboard at 3am after an alert fires. One glance shows API error rate spiking to 15%, latency up to 8 seconds, and memory at 95% on one specific server — cause identified in 30 seconds.</div>
+        <ul class="key-points">
+          <li>Connect to Prometheus, InfluxDB, CloudWatch, Loki, and more</li>
+          <li>Import community dashboards (thousands available)</li>
+          <li>Set alert rules directly in Grafana</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-amber">grafana</span><span class="tag tag-green">dashboards</span></div>
+    </div>
+
+    <!-- 51 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#51</span><span class="card-title">ELK Stack</span></div>
+      <div class="card-body">
+        <p>The ELK Stack (Elasticsearch, Logstash, Kibana) is a popular log management platform. Logstash ingests and processes logs. Elasticsearch stores and indexes them. Kibana provides a UI to search and visualize.</p>
+        <div class="diagram">App Logs → Logstash (parse & filter)
+              → Elasticsearch (index & store)
+              → Kibana (search, visualize, alert)</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>A security team receives an alert about unusual login attempts. In Kibana, they search for "failed_login" across all servers in the past hour, visualize which IPs are attacking, and see the attack concentrated on one endpoint — all in seconds.</div>
+        <ul class="key-points">
+          <li>Filebeat/Fluentd: lightweight log shippers to Logstash</li>
+          <li>Elasticsearch uses inverted indexes — search billions of logs instantly</li>
+          <li>OpenSearch is the open-source fork (AWS maintained)</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-blue">ELK</span><span class="tag tag-green">elasticsearch</span><span class="tag tag-amber">kibana</span></div>
+    </div>
+
+    <!-- 52 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#52</span><span class="card-title">Centralized Logging</span></div>
+      <div class="card-body">
+        <p>In a microservices system, you might have 100 services running on 50 servers. Centralized logging collects all logs in one place so you can search, correlate, and analyze them without SSH-ing into each server.</p>
+        <div class="analogy"><span class="analogy-label">📚 Analogy</span>Imagine 100 employees each keeping their own diary. Finding what happened on a specific day means reading 100 diaries. Centralized logging is like having one company-wide journal where everyone's entries are combined and searchable.</div>
+        <ul class="key-points">
+          <li>Use structured logging: JSON format with consistent fields</li>
+          <li>Include: timestamp, service name, request ID, log level</li>
+          <li>Correlate logs across services with a trace/request ID</li>
+          <li>Set log retention policies — not everything needs to be kept forever</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-blue">logging</span><span class="tag tag-green">observability</span></div>
+    </div>
+
+    <!-- 53 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#53</span><span class="card-title">Alerting & Notifications</span></div>
+      <div class="card-body">
+        <p>Alerts automatically notify the right people when something goes wrong — before users start complaining. Good alerts are specific, actionable, and not too noisy (alert fatigue is real).</p>
+        <div class="code-block"><span class="code-label">Prometheus AlertRule Example</span><pre>groups:
+- name: myapp.rules
+  rules:
+  - alert: HighErrorRate
+    expr: rate(http_errors_total[5m]) > 0.05
+    for: 2m   # fire only if persists 2 mins
+    labels:
+      severity: critical
+    annotations:
+      summary: "Error rate above 5% on {{ $labels.service }}"</pre></div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>PagerDuty routes a critical alert to the on-call engineer's phone at 2am. The alert message includes: what broke, which service, what metric triggered it, and a link to the Grafana dashboard. Diagnosis starts in seconds.</div>
+      </div>
+      <div class="tags"><span class="tag tag-rose">alerts</span><span class="tag tag-amber">pagerduty</span></div>
+    </div>
+
+    <!-- 54 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#54</span><span class="card-title">Distributed Tracing</span></div>
+      <div class="card-body">
+        <p>In a microservices system, one user request might travel through 10 different services. Distributed tracing tracks the entire journey of a request — showing exactly which service added how much latency and where errors occurred.</p>
+        <div class="diagram">User Request (trace_id: abc123)
+  → API Gateway [10ms]
+    → Auth Service [45ms]
+      → User Service [8ms]
+        → Database [120ms] ← SLOW! bottleneck found</div>
+        <div class="analogy"><span class="analogy-label">📍 Analogy</span>Distributed tracing is like a GPS tracking a package through the postal system — you can see every sorting facility it passed through, exactly how long it spent at each stop, and where it got delayed.</div>
+        <ul class="key-points">
+          <li><strong>Jaeger:</strong> popular open-source tracing (CNCF project)</li>
+          <li><strong>Zipkin:</strong> Twitter's original distributed tracing</li>
+          <li><strong>OpenTelemetry:</strong> vendor-neutral standard for traces/metrics/logs</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-purple">tracing</span><span class="tag tag-blue">observability</span></div>
+    </div>
+
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 8 — SECURITY (DevSecOps)
+══════════════════════════════════════════ -->
+<section class="section" id="s8">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div class="section-title-block">
+      <h2>Security in DevOps — DevSecOps</h2>
+      <p>Bake security into every stage of the pipeline, not bolt it on at the end.</p>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <!-- 55 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#55</span><span class="card-title">Security Best Practices</span></div>
+      <div class="card-body">
+        <p>DevSecOps means "shift security left" — address security concerns early in development, not just before release. Every developer is responsible for security, not just a dedicated security team.</p>
+        <div class="analogy"><span class="analogy-label">🏗️ Analogy</span>Building a house: security is like installing locks and reinforced doors during construction — not after the house is finished. Retrofitting security is expensive and incomplete; designing it in from the start is far better.</div>
+        <ul class="key-points">
+          <li>Principle of least privilege — minimum permissions needed</li>
+          <li>Secrets never in code — use vaults or environment variables</li>
+          <li>Patch dependencies regularly — old libraries = known vulnerabilities</li>
+          <li>Enable MFA on all cloud accounts</li>
+          <li>Encrypt data at rest and in transit (TLS everywhere)</li>
+        </ul>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>The Capital One breach (2019) exposed 100M+ records because an overly permissive IAM role allowed a misconfigured web app to access S3 buckets it shouldn't. Least privilege would have contained the damage.</div>
+      </div>
+      <div class="tags"><span class="tag tag-rose">security</span><span class="tag tag-blue">DevSecOps</span></div>
+    </div>
+
+    <!-- 56 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#56</span><span class="card-title">Secrets Management</span></div>
+      <div class="card-body">
+        <p>Secrets (passwords, API keys, certificates) must never be stored in code or version control. Use dedicated secrets managers that store them encrypted, rotate them automatically, and audit who accessed what.</p>
+        <div class="code-block"><span class="code-label">HashiCorp Vault — Store & Retrieve Secret</span><pre># Write a secret
+vault kv put secret/myapp db_password=SuperSecret123
+
+# Read the secret in your app
+vault kv get -field=db_password secret/myapp
+
+# In Kubernetes — inject secret into pod automatically
+# (using Vault Agent Sidecar Injector)</pre></div>
+        <ul class="key-points">
+          <li><strong>HashiCorp Vault:</strong> enterprise-grade, any cloud</li>
+          <li><strong>AWS Secrets Manager:</strong> native AWS, automatic rotation</li>
+          <li><strong>Azure Key Vault / GCP Secret Manager:</strong> cloud-native options</li>
+          <li>Never commit <code>.env</code> files with real credentials to Git</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-rose">secrets</span><span class="tag tag-purple">vault</span></div>
+    </div>
+
+    <!-- 57 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#57</span><span class="card-title">SAST / DAST Scanning</span></div>
+      <div class="card-body">
+        <p><strong>SAST (Static Application Security Testing):</strong> Analyzes source code for vulnerabilities before running. <strong>DAST (Dynamic Application Security Testing):</strong> Attacks a running application to find runtime vulnerabilities — like a hacker would.</p>
+        <div class="diagram">CI Pipeline:
+Code → [SAST scan] → Build → [Unit Tests]
+     → Deploy to Test → [DAST scan] → Deploy Prod</div>
+        <ul class="key-points">
+          <li>SAST tools: SonarQube, Semgrep, CodeQL, Checkmarx</li>
+          <li>DAST tools: OWASP ZAP, Burp Suite, Nuclei</li>
+          <li>SAST: catches SQL injection, XSS in code patterns</li>
+          <li>DAST: catches auth bypass, open redirects at runtime</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-rose">SAST</span><span class="tag tag-amber">DAST</span><span class="tag tag-blue">scanning</span></div>
+    </div>
+
+    <!-- 58 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#58</span><span class="card-title">Container Image Scanning (Trivy)</span></div>
+      <div class="card-body">
+        <p>Docker images often contain outdated OS packages with known CVEs (security vulnerabilities). Image scanning tools inspect your images before deployment and list every vulnerability with severity ratings.</p>
+        <div class="code-block"><span class="code-label">Trivy — Scan a Docker Image</span><pre>trivy image myapp:1.4.2
+
+# Output:
+# myapp:1.4.2 (debian 11)
+# Total: 23 (HIGH: 5, MEDIUM: 12, LOW: 6)
+#
+# | Library    | CVE           | Severity | Fixed In |
+# | openssl    | CVE-2023-0286 | HIGH     | 1.1.1t   |
+# | zlib       | CVE-2022-37434| HIGH     | 1.2.12   |
+# ...
+
+# Also scan in CI (GitHub Actions):
+- name: Scan image
+  run: trivy image --exit-code 1 --severity HIGH myapp:latest</pre></div>
+      </div>
+      <div class="tags"><span class="tag tag-rose">trivy</span><span class="tag tag-blue">CVE</span><span class="tag tag-green">containers</span></div>
+    </div>
+
+    <!-- 59 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#59</span><span class="card-title">Policy as Code (Open Policy Agent)</span></div>
+      <div class="card-body">
+        <p>Policy as Code means writing security and compliance rules as code that's automatically enforced. OPA (Open Policy Agent) is the standard tool — you define policies in Rego language and OPA enforces them across your stack.</p>
+        <div class="code-block"><span class="code-label">OPA Policy — Block Non-HTTPS Images</span><pre>package kubernetes.admission
+
+deny[msg] {
+  input.request.kind.kind == "Pod"
+  container := input.request.object.spec.containers[_]
+  not startswith(container.image, "myregistry.com/")
+  msg := sprintf("Image must be from approved registry: %v", [container.image])
+}</pre></div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>A developer accidentally tries to deploy a container from DockerHub (a public registry) instead of the company's approved registry. OPA automatically rejects the deployment with a clear error message — the misconfiguration never reaches production.</div>
+      </div>
+      <div class="tags"><span class="tag tag-purple">OPA</span><span class="tag tag-blue">policy</span></div>
+    </div>
+
+    <!-- 60 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#60</span><span class="card-title">RBAC & Least Privilege</span></div>
+      <div class="card-body">
+        <p>RBAC (Role-Based Access Control) assigns permissions to roles, not individuals. A "developer" role gets read access to logs. An "admin" role gets everything. People get roles — not ad-hoc permissions.</p>
+        <div class="analogy"><span class="analogy-label">🏨 Analogy</span>Hotel keycards. A guest card opens your room. A housekeeping card opens rooms on their floor. A manager card opens everything. Nobody gets more access than their role requires. If a card is lost, you revoke that card's permissions — not every door.</div>
+        <div class="code-block"><span class="code-label">Kubernetes RBAC</span><pre>kind: Role
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: dev-readonly
+rules:
+- apiGroups: [""]
+  resources: ["pods", "logs"]
+  verbs: ["get", "list"]  # read-only, cannot delete</pre></div>
+      </div>
+      <div class="tags"><span class="tag tag-rose">RBAC</span><span class="tag tag-amber">access control</span></div>
+    </div>
+
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 9 — CLOUD PLATFORMS
+══════════════════════════════════════════ -->
+<section class="section" id="s9">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div class="section-title-block">
+      <h2>Cloud Platforms</h2>
+      <p>AWS, Azure, and GCP — the infrastructure powering modern applications at global scale.</p>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <!-- 61 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#61</span><span class="card-title">AWS Fundamentals</span></div>
+      <div class="card-body">
+        <p>Amazon Web Services is the world's largest cloud platform, with 200+ services. Instead of buying servers, you rent computing resources on-demand and pay only for what you use.</p>
+        <div class="analogy"><span class="analogy-label">⚡ Analogy</span>AWS is like an electricity grid. You don't build your own power plant — you plug in and pay for watts used. Need more power? Plug in more. Need less? Unplug. AWS is the same for compute, storage, and databases.</div>
+        <ul class="key-points">
+          <li><strong>EC2:</strong> Virtual servers (rent a Linux machine)</li>
+          <li><strong>S3:</strong> Object storage (store files, images, backups)</li>
+          <li><strong>RDS:</strong> Managed databases (MySQL, PostgreSQL)</li>
+          <li><strong>Lambda:</strong> Serverless functions (code that runs on events)</li>
+          <li><strong>EKS:</strong> Managed Kubernetes</li>
+          <li><strong>CloudWatch:</strong> Monitoring and logging</li>
+        </ul>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>A startup builds their entire app on AWS in a weekend. They use EC2 for servers, RDS for the database, S3 for user photos, CloudFront for fast global delivery, and Route53 for DNS. Zero physical hardware — total cost: ~$50/month to start.</div>
+      </div>
+      <div class="tags"><span class="tag tag-amber">AWS</span><span class="tag tag-blue">cloud</span></div>
+    </div>
+
+    <!-- 62 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#62</span><span class="card-title">Microsoft Azure Basics</span></div>
+      <div class="card-body">
+        <p>Microsoft Azure is the second-largest cloud, deeply integrated with Microsoft products (Active Directory, Office 365, .NET). Popular in enterprises already using Microsoft technology.</p>
+        <ul class="key-points">
+          <li><strong>Azure VMs:</strong> Virtual machines (like AWS EC2)</li>
+          <li><strong>Azure Blob Storage:</strong> Object storage (like AWS S3)</li>
+          <li><strong>Azure SQL / CosmosDB:</strong> Managed databases</li>
+          <li><strong>Azure Active Directory:</strong> Identity and access management</li>
+          <li><strong>AKS:</strong> Azure Kubernetes Service</li>
+          <li><strong>Azure DevOps:</strong> Pipelines, repos, boards in one platform</li>
+        </ul>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>A bank already using Microsoft 365 and Active Directory chooses Azure so their cloud identity management (who can log in to what) seamlessly integrates with their existing user directory — saving months of setup.</div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">Azure</span><span class="tag tag-green">Microsoft</span></div>
+    </div>
+
+    <!-- 63 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#63</span><span class="card-title">Google Cloud Platform Basics</span></div>
+      <div class="card-body">
+        <p>GCP is Google's cloud platform, known for data analytics (BigQuery), machine learning (Vertex AI), and Kubernetes (GCP invented K8s and offers the best-managed K8s with GKE). Popular with data-heavy and AI-focused companies.</p>
+        <ul class="key-points">
+          <li><strong>Compute Engine:</strong> VMs (like EC2)</li>
+          <li><strong>Cloud Storage:</strong> Object storage</li>
+          <li><strong>BigQuery:</strong> Serverless data warehouse — analyze petabytes</li>
+          <li><strong>Cloud Run:</strong> Run containers without managing servers</li>
+          <li><strong>GKE:</strong> Google Kubernetes Engine (most mature managed K8s)</li>
+          <li><strong>Vertex AI:</strong> End-to-end ML platform</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-green">GCP</span><span class="tag tag-blue">Google</span></div>
+    </div>
+
+    <!-- 64 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#64</span><span class="card-title">Cloud Storage Options</span></div>
+      <div class="card-body">
+        <p>Cloud storage comes in different types for different use cases. Choosing the right type affects cost, performance, and access patterns.</p>
+        <div class="diagram">Object Storage (S3, GCS, Blob)
+  └─ Files, images, videos, backups
+  └─ Cheap, unlimited, accessed via URL
+
+Block Storage (EBS, Azure Disk)
+  └─ Attached to VMs like a hard drive
+  └─ Fast, for databases and OS
+
+File Storage (EFS, Azure Files)
+  └─ Shared file system — many servers
+  └─ Like a network drive
+
+Database Storage
+  └─ Structured data with SQL/NoSQL</div>
+      </div>
+      <div class="tags"><span class="tag tag-amber">storage</span><span class="tag tag-blue">S3</span><span class="tag tag-green">EBS</span></div>
+    </div>
+
+    <!-- 65 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#65</span><span class="card-title">VPC / VNet Networking</span></div>
+      <div class="card-body">
+        <p>A VPC (Virtual Private Cloud) or VNet is your own private, isolated network inside a cloud provider. You control the IP address ranges, subnets, routing, and what can connect in or out.</p>
+        <div class="analogy"><span class="analogy-label">🏘️ Analogy</span>A VPC is like a gated community inside a city (the cloud). The community has its own streets (subnets), gates (security groups/NACLs), and internal rules. Residents (your servers) can talk to each other privately, and only approved visitors (internet traffic) get through the gate.</div>
+        <div class="diagram">VPC (10.0.0.0/16)
+├── Public Subnet (10.0.1.0/24) → Internet Gateway → Internet
+│     └── Web Servers, Load Balancers
+└── Private Subnet (10.0.2.0/24) → NAT Gateway
+      └── App Servers, Databases (no direct internet access)</div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">VPC</span><span class="tag tag-green">networking</span></div>
+    </div>
+
+    <!-- 66 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#66</span><span class="card-title">IAM & Access Management</span></div>
+      <div class="card-body">
+        <p>IAM (Identity and Access Management) controls who can access what in your cloud account. Users, groups, roles, and policies define exactly which actions are permitted on which resources.</p>
+        <div class="code-block"><span class="code-label">AWS IAM Policy — S3 Read-Only</span><pre>{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": [
+      "s3:GetObject",
+      "s3:ListBucket"
+    ],
+    "Resource": [
+      "arn:aws:s3:::my-app-bucket",
+      "arn:aws:s3:::my-app-bucket/*"
+    ]
+  }]
+}</pre></div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>A Lambda function needs to read files from S3. You create an IAM role with only <code>s3:GetObject</code> permission for that specific bucket. Even if the Lambda is compromised, an attacker can't delete files, access other buckets, or reach any other AWS service.</div>
+      </div>
+      <div class="tags"><span class="tag tag-rose">IAM</span><span class="tag tag-amber">access</span></div>
+    </div>
+
+  </div>
+</section>
+<div class="section-divider"></div>
+
+<!-- ══════════════════════════════════════════
+     SECTION 10 — DEVOPS BEST PRACTICES
+══════════════════════════════════════════ -->
+<section class="section" id="s10">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-title-block">
+      <h2>DevOps Best Practices</h2>
+      <p>Proven patterns for resilience, reliability, cost efficiency, and continuous improvement.</p>
+    </div>
+  </div>
+  <div class="topics-grid">
+
+    <!-- 67 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#67</span><span class="card-title">Infrastructure Resilience</span></div>
+      <div class="card-body">
+        <p>Resilient infrastructure is designed to keep working even when individual components fail. The assumption is: hardware will fail, networks will hiccup, services will crash — design your system to survive this gracefully.</p>
+        <div class="analogy"><span class="analogy-label">✈️ Analogy</span>Airplanes have redundant engines, hydraulic systems, and instruments. If one engine fails, the plane keeps flying. Infrastructure resilience means your system is "the airplane" — designed to survive component failures without crashing.</div>
+        <ul class="key-points">
+          <li><strong>Multi-AZ:</strong> Run services across multiple data centers</li>
+          <li><strong>Health checks:</strong> Auto-remove unhealthy instances from load balancer</li>
+          <li><strong>Circuit breakers:</strong> Stop cascading failures between services</li>
+          <li><strong>Chaos Engineering:</strong> Intentionally break things to find weaknesses</li>
+        </ul>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>Netflix "Chaos Monkey" randomly kills production servers during business hours — on purpose. This forces engineers to build systems resilient enough to survive random failures. If it can survive the monkey, it can survive real outages.</div>
+      </div>
+      <div class="tags"><span class="tag tag-blue">resilience</span><span class="tag tag-green">chaos</span></div>
+    </div>
+
+    <!-- 68 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#68</span><span class="card-title">High Availability & Fault Tolerance</span></div>
+      <div class="card-body">
+        <p><strong>High Availability (HA):</strong> The system is up and accessible almost all the time (99.9%, 99.99%, 99.999% — "nines"). <strong>Fault Tolerance:</strong> The system continues working even when components fail — no downtime at all.</p>
+        <div class="diagram">HA Example (Active-Passive):
+  Server A (Active) ←→ Server B (Standby)
+  If A fails, B takes over in ~30 seconds
+
+Fault Tolerant Example (Active-Active):
+  Server A + Server B both handle traffic
+  If A fails, B continues with no interruption</div>
+        <ul class="key-points">
+          <li>99.9% = 8.7 hours downtime per year</li>
+          <li>99.99% = 52 minutes downtime per year</li>
+          <li>99.999% = 5.3 minutes downtime per year</li>
+          <li>Each "nine" is progressively more expensive to achieve</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-green">HA</span><span class="tag tag-blue">uptime</span><span class="tag tag-amber">SLA</span></div>
+    </div>
+
+    <!-- 69 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#69</span><span class="card-title">Cost Optimization (FinOps)</span></div>
+      <div class="card-body">
+        <p>Cloud costs can spiral without discipline. FinOps (Financial Operations) is the practice of understanding, optimizing, and managing cloud spend — making sure you get value from every dollar spent on cloud.</p>
+        <div class="analogy"><span class="analogy-label">💡 Analogy</span>Cloud is like an electricity bill where you can accidentally leave every light on. FinOps is the smart home system — it shows you exactly what's consuming power, turns off lights you forgot about, and lets you schedule high-power tasks for off-peak rates.</div>
+        <ul class="key-points">
+          <li>Delete unused resources (orphaned volumes, idle load balancers)</li>
+          <li>Right-size instances — don't pay for 16 CPUs if you use 2</li>
+          <li>Use Spot/Preemptible instances for batch workloads (70% cheaper)</li>
+          <li>Reserved Instances: commit 1-3 years for up to 72% discount</li>
+          <li>Set budgets and alerts — know before the bill arrives</li>
+        </ul>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>A startup's AWS bill jumps from $3,000 to $18,000. Investigation reveals a developer left a cluster of large EC2 instances running over a holiday weekend. Cost alerts and automatic shutdown schedules for non-prod environments would have prevented this.</div>
+      </div>
+      <div class="tags"><span class="tag tag-amber">FinOps</span><span class="tag tag-green">cost</span></div>
+    </div>
+
+    <!-- 70 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#70</span><span class="card-title">Standards & Conventions</span></div>
+      <div class="card-body">
+        <p>Consistent naming, tagging, and coding conventions make systems easier to understand, audit, and automate. When everyone follows the same standards, any team member can work in any part of the system.</p>
+        <div class="code-block"><span class="code-label">Naming & Tagging Conventions</span><pre># Resource naming: env-app-resource-region
+prod-myapp-db-us-east-1
+dev-myapp-api-server
+
+# AWS Tags (mandatory for all resources):
+Environment: production
+Application: myapp
+Owner: platform-team
+CostCenter: engineering
+Version: 1.4.2</pre></div>
+        <ul class="key-points">
+          <li>Consistent branch naming: <code>feature/</code>, <code>fix/</code>, <code>release/</code></li>
+          <li>Semantic versioning: MAJOR.MINOR.PATCH (e.g., 2.3.1)</li>
+          <li>Document decisions in Architecture Decision Records (ADRs)</li>
+          <li>Runbooks: step-by-step guides for common operational tasks</li>
+        </ul>
+      </div>
+      <div class="tags"><span class="tag tag-blue">standards</span><span class="tag tag-purple">conventions</span></div>
+    </div>
+
+    <!-- 71 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#71</span><span class="card-title">SLI, SLO & SLA</span></div>
+      <div class="card-body">
+        <p>These are the language of reliability agreements — how you measure, target, and commit to service quality.</p>
+        <ul class="key-points">
+          <li><strong>SLI (Service Level Indicator):</strong> The actual metric you measure. E.g., "95th percentile latency = 230ms"</li>
+          <li><strong>SLO (Service Level Objective):</strong> The target you set internally. E.g., "p95 latency must be &lt; 300ms, 99.9% uptime"</li>
+          <li><strong>SLA (Service Level Agreement):</strong> The contractual commitment to customers. E.g., "We guarantee 99.9% uptime or you get a credit"</li>
+        </ul>
+        <div class="analogy"><span class="analogy-label">🚗 Analogy</span>SLI: Your car's actual fuel efficiency (32 MPG measured). SLO: Your target for the road trip (35 MPG). SLA: Your agreement with the car rental company ("guaranteed 30+ MPG or your money back").</div>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>Google's SRE team uses "error budgets" — if your SLO is 99.9% uptime, you have 0.1% (8.7 hours) per year to "spend" on planned downtime, experiments, and incidents. When the budget runs out, no new feature deployments until reliability improves.</div>
+      </div>
+      <div class="tags"><span class="tag tag-green">SLO</span><span class="tag tag-blue">SLA</span><span class="tag tag-amber">reliability</span></div>
+    </div>
+
+    <!-- 72 -->
+    <div class="topic-card">
+      <div class="card-header"><span class="topic-num">#72</span><span class="card-title">Continuous Improvement</span></div>
+      <div class="card-body">
+        <p>DevOps is never "done." Continuous improvement means constantly measuring, learning from failures, running experiments, and making the system a little better every sprint. The Japanese call this "Kaizen."</p>
+        <div class="analogy"><span class="analogy-label">🎯 Analogy</span>Elite athletes don't just practice until they're "good enough." They review their performance footage, identify weaknesses, run targeted drills, and improve by 1% each day. Compound those 1% improvements over a year — they're elite. DevOps teams work the same way.</div>
+        <ul class="key-points">
+          <li>Hold blameless post-mortems after every incident</li>
+          <li>Track DORA metrics: deploy frequency, lead time, MTTR, change failure rate</li>
+          <li>Run Game Days — simulate disasters before they happen</li>
+          <li>Retrospectives at end of every sprint: what worked, what didn't</li>
+          <li>Measure what matters, ignore vanity metrics</li>
+        </ul>
+        <div class="scenario"><span class="scenario-label">🌍 Real-World Scenario</span>After a major outage, Amazon's team runs a blameless post-mortem and identifies 7 contributing factors. They fix all 7 over the next sprint. Three months later, when a similar issue occurs, their systems auto-recover in 4 minutes instead of 4 hours.</div>
+      </div>
+      <div class="tags"><span class="tag tag-green">kaizen</span><span class="tag tag-blue">DORA</span><span class="tag tag-purple">improvement</span></div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <p>DevOps Mastery Guide · 72 Topics · Built for Beginners · Keep Learning 🚀</p>
+</footer>
+
+<script>
+// Active nav link on scroll
+const sections = document.querySelectorAll('.section[id]');
+const navLinks = document.querySelectorAll('nav a[href^="#s"]');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const activeLink = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+      if (activeLink) activeLink.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// Fade-in cards on scroll
+const cards = document.querySelectorAll('.topic-card');
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '0';
+      entry.target.style.transform = 'translateY(20px)';
+      entry.target.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+      setTimeout(() => {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }, 60);
+      cardObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+cards.forEach(card => {
+  card.style.opacity = '0';
+  cardObserver.observe(card);
+});
+</script>
+</body>
+</html>
